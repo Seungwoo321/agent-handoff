@@ -1,0 +1,23 @@
+{
+  "name": "agent-handoff",
+  "displayName": "Agent Handoff",
+  "version": "0.1.0",
+  "description": "Resume shared tasks without replaying the previous agent conversation.",
+  "author": {"name":"Agent Handoff contributors"},
+  "license": "MIT",
+  "userConfig": {
+    "database_url": {
+      "type":"string",
+      "title":"Neon or PostgreSQL connection string",
+      "description":"Optional, limited-role connection for the read-only Claude tools. For CLI writes use the local settings or runtime secret.",
+      "sensitive":true,
+      "required":false
+    }
+  },
+  "mcpServers": {
+    "agent-handoff": {
+      "command":"agent-handoff-mcp",
+      "env":{"HANDOFF_DATABASE_URL":"${user_config.database_url}"}
+    }
+  }
+}

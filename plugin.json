@@ -1,0 +1,17 @@
+{
+  "name": "agent-handoff",
+  "version": "0.1.0",
+  "description": "Resume shared tasks without replaying the previous agent conversation.",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "Agent Handoff",
+        "shortDescription": "Resume work without replaying old chats",
+        "category": "Productivity"
+      },
+      "onboardingSkill": "./skills/setup-handoff/SKILL.md"
+    }
+  }
+}

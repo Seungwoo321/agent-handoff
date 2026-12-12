@@ -1,0 +1,5 @@
+{
+  "name": "agent-handoff",
+  "owner": {"name":"Agent Handoff contributors"},
+  "plugins":[{"name":"agent-handoff","source":"./","description":"Compact PostgreSQL task handoffs"}]
+}

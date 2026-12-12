@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "agent-handoff"
+version = "0.1.0"
+description = "A model-neutral Git-to-session handoff CLI backed by PostgreSQL"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["psycopg[binary]>=3.2,<4"]
+[project.optional-dependencies]
+desktop = ["keyring>=25,<27"]
+claude = ["mcp>=1.10,<2"]
+[project.scripts]
+agent-handoff = "agent_handoff.cli:main"
+agent-handoff-mcp = "agent_handoff.claude_mcp:main"
+[tool.setuptools.packages.find]
+where = ["src"]
