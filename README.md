@@ -1,3 +1,7 @@
+<p align="center"><img src="assets/logo.svg" width="560" alt="Agent Handoff"></p>
+
+**English** · [한국어](README.ko.md)
+
 # Agent Handoff
 
 An MIT-licensed, model-neutral task handoff ledger for Git-based development.
@@ -6,10 +10,15 @@ task keys; each task may point to a different repository and target branch.
 Codex and Claude Code use the same CLI. Neither contains your product roadmap,
 full chat, source diffs, local paths, financial information, or credentials.
 
+## Architecture
+
+![Codex, Claude Code and other agents share a CLI and use PostgreSQL for task state. Git remains the source of truth.](assets/architecture.svg)
+
+The [design and task state diagram](docs/design.md) explain the handoff and stale-session boundary. The [latest release](https://github.com/Seungwoo321/agent-handoff/releases/latest) includes separate Codex and Claude ZIPs.
+
 ## Install
 
-- CLI (Python 3.10+): `pipx install .` from a clone; add `'[desktop,claude]'` as
-  a pip extra to enable local credential settings and the optional Claude reader.
+- CLI (Python 3.10+): `pipx install .` from a clone; use `pipx install '.[desktop,claude]'` to enable local credential settings and the optional Claude reader.
   A desktop app executing a local command must be able to find its installed CLI.
 - Codex Desktop/CLI: add this repository as a local marketplace source and
   install **Agent Handoff**. An extracted Codex release archive has the same
