@@ -1,5 +1,35 @@
 # To-be: compact, portable work handoff
 
+[README](../README.md) · [한국어 README](../README.ko.md) · [Database setup](setup.md)
+
+## Architecture
+
+![Coding agents use the shared CLI. PostgreSQL holds task state, while Git remains the source of truth for design, code, and merges.](../assets/architecture.svg)
+
+The CLI and the optional Neon connector use the same database contract.
+The connector can reuse its own existing authorization for approved schema setup and reads.
+Project IDs separate tasks within one trusted workspace; a shared database is not cross-tenant authorization.
+
+## Task lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> Ready
+    Ready --> Running: claim and issue an epoch
+    Running --> Running: heartbeat or checkpoint with current lease
+    Running --> Running: stale takeover issues a new epoch
+    Running --> Ready: release for voluntary handoff
+    Running --> Blocked: record blocker and next step
+    Blocked --> Ready: supervisor unblocks
+    Running --> Done: record verified merge and evidence
+    Done --> [*]
+```
+
+A stale takeover requires two hours without a heartbeat, the last observed epoch, and the supervisor's notice reference.
+An old lease cannot update task state after takeover. That guard does not revoke Git permissions or prove that a notification was delivered.
+
+## Source of truth and invariants
+
 Git hashes and target refs anchor the actual state. A design pointer identifies
 the desired state. The ledger is not authoritative about source or release.
 A project groups small work units by ID; a unit holds goal, acceptance, one

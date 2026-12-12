@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 168" width="720" height="168" role="img" aria-labelledby="title">
+  <title id="title">Agent Handoff</title>
+  <rect x="1" y="1" width="718" height="166" rx="27" fill="#111d37" stroke="#2c4167" stroke-width="2"/>
+  <path d="M145 25v118" stroke="#324965"/>
+  <rect x="28" y="32" width="102" height="102" rx="23" fill="#1d3158"/>
+  <path d="M47 69h60m-17-13 17 13-17 13" fill="none" stroke="#e4efff" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M111 98H51m17-13L51 98l17 13" fill="none" stroke="#75e7ce" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <text x="170" y="95" fill="#f5f9ff" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-size="57" font-weight="720" letter-spacing="-2">Agent Handoff</text>
+  <text x="173" y="126" fill="#9db4d7" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-size="14" font-weight="650" letter-spacing="2.5">SHARED TASK STATE FOR CODING AGENTS</text>
+</svg>
