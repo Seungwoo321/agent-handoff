@@ -7,7 +7,7 @@ import json
 ROOT = Path(__file__).resolve().parent.parent
 VERSION = json.loads((ROOT / "plugin.json").read_text())["version"]
 common = [
-    "README.md", "LICENSE", "pyproject.toml",
+    "README.md", "LICENSE", "pyproject.toml", "assets/icon.png",
     "docs/design.md", "docs/setup.md",
     "sql/001_handoff.sql", "sql/002_read_and_roles.sql",
     "src/agent_handoff/__init__.py", "src/agent_handoff/cli.py",

@@ -9,7 +9,9 @@
       "interface": {
         "displayName": "Agent Handoff",
         "shortDescription": "Resume work without replaying old chats",
-        "category": "Productivity"
+        "category": "Productivity",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
       },
       "onboardingSkill": "./skills/setup-handoff/SKILL.md"
     }

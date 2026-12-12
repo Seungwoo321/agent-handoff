@@ -1,5 +1,14 @@
 {
   "name": "agent-handoff",
-  "owner": {"name":"Agent Handoff contributors"},
-  "plugins":[{"name":"agent-handoff","source":"./","description":"Compact PostgreSQL task handoffs"}]
+  "owner": {
+    "name": "Agent Handoff contributors"
+  },
+  "plugins": [
+    {
+      "name": "agent-handoff",
+      "source": "./",
+      "description": "Compact PostgreSQL task handoffs"
+    }
+  ],
+  "description": "Share compact handoffs across coding agents."
 }
